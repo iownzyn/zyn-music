@@ -12,7 +12,7 @@ gitpython
 google-api-python-client
 gpytranslate
 gtts
-httpx[http2]>=0.28.1
+httpx[http2]>=0.29.0
 kurigram>=2.2.14
 lexica-api
 motor
