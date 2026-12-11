@@ -23,6 +23,13 @@ def _required_int(name: str) -> int:
         raise SystemExit(f"[ERROR] - {name} must be a valid integer.") from exc
 
 
+def _optional_int(name: str, default: int, minimum: int) -> int:
+    try:
+        return max(minimum, int(getenv(name, str(default))))
+    except (TypeError, ValueError):
+        return default
+
+
 # ── Core bot config ────────────────────────────────────────────────────────────
 API_ID = _required_int("API_ID")
 API_HASH = _required("API_HASH")
@@ -55,6 +62,14 @@ API_KEY = getenv("API_KEY", "")
 YOUTUBE_API_KEY = getenv("YOUTUBE_API_KEY", "")
 JAMENDO_CLIENT_ID = getenv("JAMENDO_CLIENT_ID", "")
 DEEP_API = getenv("DEEP_API", "")
+
+# ── Render keep-alive ──────────────────────────────────────────────────────────
+PUBLIC_SERVICE_URL = getenv("PUBLIC_SERVICE_URL") or getenv("RENDER_EXTERNAL_URL", "")
+KEEP_ALIVE_ENABLED = getenv("KEEP_ALIVE_ENABLED", "true").strip().lower() not in {
+    "0", "false", "no", "off"
+}
+KEEP_ALIVE_INTERVAL = _optional_int("KEEP_ALIVE_INTERVAL", 120, 30)
+KEEP_ALIVE_TIMEOUT = _optional_int("KEEP_ALIVE_TIMEOUT", 15, 3)
 
 # ── Git / updates ──────────────────────────────────────────────────────────────
 UPSTREAM_REPO = getenv("UPSTREAM_REPO", "https://github.com/iownzyn/zyn-music")
