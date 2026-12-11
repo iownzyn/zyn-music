@@ -55,7 +55,7 @@ TG_VIDEO_FILESIZE_LIMIT = int(getenv("TG_VIDEO_FILESIZE_LIMIT", "1288490189"))
 PLAYLIST_FETCH_LIMIT = int(getenv("PLAYLIST_FETCH_LIMIT", "30"))
 
 # ── External APIs ──────────────────────────────────────────────────────────────
-COOKIE_URL = getenv("COOKIE_URL", "")  # Optional private cookie URL; never use a public shared session.
+COOKIE_URL = getenv("COOKIE_URL", "")  # Optional Netscape-format YouTube cookies URL; never use a public shared session.
 API_URL = getenv("API_URL", "https://pvtz.nexgenbots.xyz")
 VIDEO_API_URL = getenv("VIDEO_API_URL", "https://api.video.nexgenbots.xyz")
 API_KEY = getenv("API_KEY", "")
@@ -129,10 +129,10 @@ def time_to_seconds(time: str) -> int:
 DURATION_LIMIT = time_to_seconds(f"{DURATION_LIMIT_MIN}:00")
 
 # ───── Bot Introduction Messages ───── #
-AYU = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+AYU = ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
 AYUV = [
-    "\"ʜᴇʟʟᴏ - {0},\n\n ɪᴛ'ꜱ ᴍᴇ !\n\n┏━━━━━━━━━━━━━━━━━⧫\n┠ ◆ ꜱᴜᴘᴘᴏʀᴛɪɴɢ ᴘʟᴀᴛꜰᴏʀᴍs : ʏᴏᴜᴛᴜʙᴇ, ꜱᴘᴏᴛɪꜰʏ,\n┠ ◆ ʀᴇꜱsᴏ, ᴀᴘᴘʟᴇᴍᴜsɪᴄ , ꜱᴏᴜɴᴅᴄʟᴏᴜᴅ ᴇᴛᴄ.\n┗━━━━━━━━━━━━━━━━━⧫\n┏━━━━━━━━━━━━━━━━━⧫\n┠  Uᴘᴛɪᴍᴇ : {2}\n┠  SᴇʀᴠᴇʀSᴛᴏʀᴀɢᴇ : {3}\n┠  CPU Lᴏᴀᴅ : {4}\n┠  RAM Cᴏɴsᴜᴘᴛɪᴏɴ : {5}\n┠  ᴜsᴇʀs : {6}\n┠  ᴄʜᴀᴛs : {7}\n┗━━━━━━━━━━━━━━━━━⧫\n\n 𝒁𝒂𝒚𝒏 𝑴𝒂𝒍𝒊𝒌\"",
-    "\"ʜᴇʟʟᴏ - {0},\n\n ɪᴛ'ꜱ ᴍᴇ !\n\n┏━━━━━━━━━━━━━━━━━⧫\n┠ ◆ ꜱᴜᴘᴘᴏʀᴛɪɴɢ ᴘʟᴀᴛꜰᴏʀᴍs : ʏᴏᴜᴛᴜʙᴇ, ꜱᴘᴏᴛɪꜰʏ,\n┠ ◆ ʀᴇssᴏ, ᴀᴘᴘʟᴇᴍᴜsɪᴄ , ꜱᴏᴜɴᴅᴄʟᴏᴜᴅ ᴇᴛᴄ.\n┗━━━━━━━━━━━━━━━━━⧫\n┏━━━━━━━━━━━━━━━━━⧫\n┠  Uᴘᴛɪᴍᴇ : {2}\n┠  SᴇʀᴠᴇʀSᴛᴏʀᴀɢᴇ : {3}\n┠  CPU Lᴏᴀᴅ : {4}\n┠  RAM Cᴏɴsᴜᴘᴛɪᴏɴ : {5}\n┠  ᴜsᴇʀs : {6}\n┠  ᴄʜᴀᴛs : {7}\n┗━━━━━━━━━━━━━━━━━⧫\n\n 𝒁𝒂𝒚𝒏 𝑴𝒂𝒍𝒊𝒌\"",
+    "\"ʜᴇʟʟᴏ - {0},\n\n ɪᴛ'ꜱ ᴍᴇ !\n\n┏━━━━━━━━━━━━━━━━━⧫\n┠ ◆ ꜱᴜᴘᴘᴏʀᴛɪɴɢ ᴘʟᴀᴛꜰᴏʀᴍꜱ : ʏᴏᴜᴛᴜʙᴇ, ꜱᴘᴏᴛɪꜰʏ,\n┠ ◆ ʀᴇꜱꜱᴏ, ᴀᴘᴘʟᴇᴍᴜꜱɪᴄ , ꜱᴏᴜɴᴅᴄʟᴏᴜᴅ ᴇᴛᴄ.\n┗━━━━━━━━━━━━━━━━━⧫\n┏━━━━━━━━━━━━━━━━━⧫\n┠  Uᴘᴛɪᴍᴇ : {2}\n┠  SᴇʀᴠᴇʀSᴛᴏʀᴀɢᴇ : {3}\n┠  CPU Lᴏᴀᴅ : {4}\n┠  RAM Cᴏɴsᴜᴘᴛɪᴏɴ : {5}\n┠  ᴜꜱᴇʀꜱ : {6}\n┠  ᴄʜᴀᴛꜱ : {7}\n┗━━━━━━━━━━━━━━━━━⧫\n\n 𝒁𝒂𝒚𝒏 𝑴𝒂𝒍𝒊𝒌\"",
+    "\"ʜᴇʟʟᴏ - {0},\n\n ɪᴛ'ꜱ ᴍᴇ !\n\n┏━━━━━━━━━━━━━━━━━⧫\n┠ ◆ ꜱᴜᴘᴘᴏʀᴛɪɴɢ ᴘʟᴀᴛꜰᴏʀᴍꜱ : ʏᴏᴜᴛᴜʙᴇ, ꜱᴘᴏᴛɪꜰʏ,\n┠ ◆ ʀᴇꜱꜱᴏ, ᴀᴘᴘʟᴇᴍᴜꜱɪᴄ , ꜱᴏᴜɴᴅᴄʟᴏᴜᴅ ᴇᴛᴄ.\n┗━━━━━━━━━━━━━━━━━⧫\n┏━━━━━━━━━━━━━━━━━⧫\n┠  Uᴘᴛɪᴍᴇ : {2}\n┠  SᴇʀᴠᴇʀSᴛᴏʀᴀɢᴇ : {3}\n┠  CPU Lᴏᴀᴅ : {4}\n┠  RAM Cᴏɴsᴜᴘᴛɪᴏɴ : {5}\n┠  ᴜꜱᴇʀꜱ : {6}\n┠  ᴄʜᴀᴛꜱ : {7}\n┗━━━━━━━━━━━━━━━━━⧫\n\n 𝒁𝒂𝒚𝒏 𝑴𝒂𝒍𝒊𝒌\"",
 ]
 
 # ── Runtime structures ─────────────────────────────────────────────────────────
