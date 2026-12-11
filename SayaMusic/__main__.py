@@ -1,5 +1,6 @@
 # ZYN MUSIC
 import asyncio
+import contextlib
 import importlib
 import os
 
@@ -15,11 +16,13 @@ from SayaMusic.plugins import ALL_MODULES
 from SayaMusic.utils.database import get_banned_users, get_gbanned
 from SayaMusic.utils.cookie_handler import fetch_and_store_cookies
 from SayaMusic.utils.bot_commands import register_telegram_commands
+from SayaMusic.utils.keep_alive import keep_alive_loop
 from config import BANNED_USERS
 
 # Readiness is separate from liveness: Render must not mistake a half-started
 # process for a fully operational Telegram bot.
 _runtime = {"ready": False, "stage": "starting"}
+_keep_alive_task = None
 
 
 async def health(_request):
@@ -35,6 +38,8 @@ async def readiness(_request):
 
 
 async def init():
+    global _keep_alive_task
+
     if not any((config.STRING1, config.STRING2, config.STRING3, config.STRING4, config.STRING5)):
         LOGGER(__name__).error(
             "STRING_SESSION is missing. Add a Pyrogram assistant session in your private environment variables."
@@ -44,6 +49,7 @@ async def init():
     web_app = web.Application()
     web_app.router.add_get("/", health)
     web_app.router.add_get("/health", health)
+    web_app.router.add_get("/api/ping", health)
     web_app.router.add_get("/ready", readiness)
     runner = web.AppRunner(web_app)
     await runner.setup()
@@ -51,6 +57,22 @@ async def init():
     await site.start()
 
     try:
+        if config.KEEP_ALIVE_ENABLED:
+            if config.PUBLIC_SERVICE_URL:
+                if _keep_alive_task is None or _keep_alive_task.done():
+                    _keep_alive_task = asyncio.create_task(
+                        keep_alive_loop(
+                            config.PUBLIC_SERVICE_URL,
+                            interval=config.KEEP_ALIVE_INTERVAL,
+                            timeout=config.KEEP_ALIVE_TIMEOUT,
+                        ),
+                        name="zyn-music-keep-alive",
+                    )
+            else:
+                LOGGER(__name__).warning(
+                    "Keep-alive worker not started: set PUBLIC_SERVICE_URL or use Render's RENDER_EXTERNAL_URL."
+                )
+
         _runtime["stage"] = "loading_database"
         await sudo()
 
@@ -114,6 +136,11 @@ async def init():
     finally:
         _runtime["ready"] = False
         _runtime["stage"] = "stopping"
+        if _keep_alive_task is not None:
+            _keep_alive_task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await _keep_alive_task
+            _keep_alive_task = None
         try:
             await app.stop()
         except Exception:
